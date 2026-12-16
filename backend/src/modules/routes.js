@@ -1,0 +1,34 @@
+import { Router } from 'express';
+import { authRouter } from './auth/auth.routes.js';
+import { facilitiesRouter } from './facilities/facilities.routes.js';
+import { slotsRouter } from './parking-slots/slots.routes.js';
+import { vehiclesRouter } from './vehicles/vehicles.routes.js';
+import { sessionsRouter } from './sessions/sessions.routes.js';
+import { paymentsRouter } from './payments/payments.routes.js';
+import { receiptsRouter } from './receipts/receipts.routes.js';
+import { pricingRouter } from './pricing/pricing.routes.js';
+import { reportsRouter } from './reports/reports.routes.js';
+import { staffRouter } from './users/staff.routes.js';
+import { auditRouter } from './audit-logs/audit.routes.js';
+import { settingsRouter } from './settings/settings.routes.js';
+import { notificationsRouter } from './notifications/notifications.routes.js';
+import { organizationsRouter } from './organizations/organizations.routes.js';
+import { uploadsRouter } from './uploads/uploads.routes.js';
+
+export const router = Router();
+
+router.use('/', authRouter);
+router.use('/', facilitiesRouter);
+router.use('/', slotsRouter);
+router.use('/', vehiclesRouter);
+router.use('/', sessionsRouter);
+router.use('/', paymentsRouter);
+router.use('/', receiptsRouter);
+router.use('/', pricingRouter);
+router.use('/', reportsRouter);
+router.use('/', staffRouter);
+router.use('/', auditRouter);
+router.use('/', settingsRouter);
+router.use('/', notificationsRouter);
+router.use('/', organizationsRouter);
+router.use('/', uploadsRouter);
