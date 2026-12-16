@@ -1,0 +1,21 @@
+{
+  "info": { "name": "ParkFlow API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api/v1" },
+    { "key": "accessToken", "value": "" },
+    { "key": "lotId", "value": "" },
+    { "key": "slotId", "value": "" },
+    { "key": "sessionId", "value": "" }
+  ],
+  "item": [
+    { "name": "Health", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+    { "name": "Login", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "body": { "mode": "raw", "raw": "{\n  \"identifier\": \"manager@parkflow.demo\",\n  \"password\": \"Parkflow@123\"\n}" }, "url": "{{baseUrl}}/auth/login" } },
+    { "name": "Me", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{accessToken}}"}], "url": "{{baseUrl}}/me" } },
+    { "name": "List Lots", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{accessToken}}"}], "url": "{{baseUrl}}/lots" } },
+    { "name": "List Slots", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{accessToken}}"}], "url": "{{baseUrl}}/lots/{{lotId}}/slots?status=AVAILABLE" } },
+    { "name": "Create Session", "request": { "method": "POST", "header": [{"key":"Authorization","value":"Bearer {{accessToken}}"},{"key":"Content-Type","value":"application/json"},{"key":"Idempotency-Key","value":"demo-entry-1"}], "body": { "mode": "raw", "raw": "{\n  \"lotId\": \"{{lotId}}\",\n  \"slotId\": \"{{slotId}}\",\n  \"plateNumber\": \"RAD123A\",\n  \"vehicleType\": \"CAR\"\n}" }, "url": "{{baseUrl}}/parking-sessions" } },
+    { "name": "Checkout Session", "request": { "method": "POST", "header": [{"key":"Authorization","value":"Bearer {{accessToken}}"},{"key":"Content-Type","value":"application/json"}], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/parking-sessions/{{sessionId}}/checkout" } },
+    { "name": "Cash Payment", "request": { "method": "POST", "header": [{"key":"Authorization","value":"Bearer {{accessToken}}"},{"key":"Content-Type","value":"application/json"},{"key":"Idempotency-Key","value":"demo-pay-1"}], "body": { "mode": "raw", "raw": "{\n  \"method\": \"CASH\",\n  \"amount\": 0,\n  \"amountReceived\": 0\n}" }, "url": "{{baseUrl}}/parking-sessions/{{sessionId}}/payments" } },
+    { "name": "Dashboard Summary", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{accessToken}}"}], "url": "{{baseUrl}}/dashboard/summary?lotId={{lotId}}" } }
+  ]
+}
